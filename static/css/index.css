@@ -1903,7 +1903,7 @@ footer{
     display:inline-block;
     /* border: .3vw solid gold; */
     /* background-image: url(../img/GoldElam.jpg); */
-    /* background-image: url(../img/xray.png); */
+    background-image: url(../img/xray.png);
 
     background-position: center;
     background-size: cover;
