@@ -550,8 +550,8 @@ p a{
     /* background-image: url("../img/ElamForever.png"); */
     /* background-image: url("../img/ElamLight.png"); */
     /* background-image: url("../img/paris\ copy.png"); */
-    background-image: url("../img/cyberElam.jpg");
-    /* background-image: url("../img/cyberremaster.png"); */
+    /* background-image: url("../img/cyberElam.jpg"); */
+    background-image: url("../img/cyberremaster.png");
     /* background-image: url("../img/ElamInfinity.png"); */
     /* background-image: url("../img/ElamInfinity.png"); */
 
@@ -1190,7 +1190,13 @@ ul a{
     color: rgb(0, 55, 0);
 
     /* background-color: rgba(245, 245, 245, 0.777); */
-    background-color: rgba(245, 245, 245, 0.7);
+    /* background-color: rgba(245, 245, 245, 0.7); */
+    /* background-color: rgba(194, 163, 6, 0.7); */
+    background-color: rgba(194, 163, 6, 0.8);
+    /* background-color: rgba(194, 163, 6, .9); */
+
+
+
 
 }
 .spxi:hover{
@@ -1897,7 +1903,7 @@ footer{
     display:inline-block;
     /* border: .3vw solid gold; */
     /* background-image: url(../img/GoldElam.jpg); */
-    /* background-image: url(../img/xray.png); */
+    background-image: url(../img/xray.png);
 
     background-position: center;
     background-size: cover;

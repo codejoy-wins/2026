@@ -11,6 +11,7 @@
 
     <title>Cloudlandria</title>
     <link rel="stylesheet" href="static/css/index.css">
+    <link rel="stylesheet" href="/static/css/ai-shield.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200&display=swap" rel="stylesheet">
@@ -19,9 +20,156 @@
     <link
   rel="preload"
   as="image"
-  href="/static/img/ElamForever.png"
+  href="/static/img/ElamInfinity.png"
   fetchpriority="high"
 >
+
+<!-- Homepage refinement: scoped overrides; existing artwork and parallax stay intact. -->
+<style id="rainbow-refinement">
+  #banner { position: relative; z-index: 5; }
+  #banner button.burger {
+    appearance: none; border: 0; background: transparent;
+    padding: 0; margin: 0; width: 44px; height: 44px;
+    cursor: pointer; border-radius: 0; touch-action: manipulation;
+  }
+  #banner .burger .line {
+    display: block; width: 34px; height: 6px; margin: 5px;
+    background-color: navajowhite;
+  }
+  /* Each bar remains its own hover target, including when the menu is open. */
+  #banner .burger .line:hover { background-color: white; }
+  #banner .burger:focus-visible {
+    outline: 2px solid navajowhite; outline-offset: 4px; opacity: 1;
+  }
+  #rainbow-navigation { position: relative; z-index: 6; box-sizing: border-box; }
+  #rainbow-navigation li { margin: 0; padding: 0; }
+  #rainbow-navigation a {
+    display: block; box-sizing: border-box; padding: 10px 0;
+    min-height: 44px; line-height: 1.5; font-weight: 200;
+  }
+  #rainbow-navigation a:focus-visible {
+    outline: 1px solid navajowhite; outline-offset: 3px;
+  }
+  .blog-label { display: inline-grid; }
+  .blog-label > span { grid-area: 1 / 1; transition: opacity 180ms ease; }
+  .blog-secret { opacity: 0; }
+  .blog-portal:focus-visible .blog-default { opacity: 0; }
+  .blog-portal:focus-visible .blog-secret { opacity: 1; }
+  @media (hover: hover) {
+    .blog-portal:hover .blog-default { opacity: 0; }
+    .blog-portal:hover .blog-secret { opacity: 1; }
+  }
+  @media (max-width: 1117px) {
+    #banner { min-height: 50px; }
+    #banner #rainbow-navigation {
+      position: absolute; float: none;
+      top: 54px; right: 8px;
+      width: 176px; max-width: calc(100vw - 24px);
+      margin: 0; padding: 12px 20px;
+      max-height: calc(100vh - 80px);
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin;
+      box-shadow: 0 12px 32px rgba(0,0,0,.3);
+    }
+    #rainbow-navigation a { padding: 10px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blog-label > span { transition: none; }
+  }
+</style>
+
+<style id="cyberscripture">
+/* Rich ink on parchment, luminous ink on the night sky. */
+.white .texzt .innertextx {
+    --ink: #542465;
+    --spectrum: #95234a, #893e12, #326225, #00625e, #294b97, #762781;
+    --spark: #99375d;
+}
+.white .texzt .innertextx ~ p {
+    --ink: #ebcf92;
+    --spectrum: #ff95b1, #ffd488, #adf79c, #85f4ef, #a8beff, #dda6ff;
+    --spark: #fff5eb;
+}
+.white .texzt :is(.innertextx p, .innertextx ~ p) a[href] {
+    display: inline !important;
+    font: inherit !important;
+    font-weight: 700 !important;
+    color: var(--ink) !important;
+    background: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .white .texzt :is(.innertextx p, .innertextx ~ p) a[href] {
+        /* Two identical bands make the loop seamless. */
+        background-image: linear-gradient(90deg, var(--spectrum), var(--spark), var(--spectrum), var(--spark), var(--wave-start)) !important;
+        --wave-start: #95234a;
+        background-size: 200% 100% !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        animation: scripture-rgb-wave 5.6s linear infinite;
+    }
+    .white .texzt .innertextx ~ p a[href] { --wave-start: #ff95b1; }
+    .white .texzt p:nth-of-type(3n) a[href] { animation-delay: -1.8s; }
+    .white .texzt p:nth-of-type(3n + 1) a[href] { animation-delay: -3.7s; }
+}
+@keyframes scripture-rgb-wave {
+    from { background-position-x: 100%; }
+    to { background-position-x: 0%; }
+}
+.white .texzt :is(.innertextx p, .innertextx ~ p) a[href]:is(:hover, :active, :focus-visible) {
+    filter: drop-shadow(0 0 .12em var(--spark));
+}
+.white .texzt :is(.innertextx p, .innertextx ~ p) a[href]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .white .texzt :is(.innertextx p, .innertextx ~ p) a[href] { animation: none; }
+}
+@media (forced-colors: active) {
+    .white .texzt :is(.innertextx p, .innertextx ~ p) a[href] {
+        background: none !important;
+        color: LinkText !important;
+        animation: none;
+        filter: none;
+    }
+}
+</style>
+<link rel="stylesheet" media="(max-width: 1117px)" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400&amp;display=swap">
+
+<style id="rainbow-mobile-legibility">
+  @media (max-width: 1117px) {
+    #banner #rainbow-navigation {
+      opacity: 1;
+      background: linear-gradient(
+            180deg,
+            rgba(255, 0, 0, .42) 0%,
+            rgba(255, 154, 0, .42) 10%,
+            rgba(208, 222, 33, .42) 20%,
+            rgba(79, 220, 74, .42) 30%,
+            rgba(63, 218, 216, .42) 40%,
+            rgba(47, 201, 226, .42) 50%,
+            rgba(28, 127, 238, .42) 60%,
+            rgba(95, 21, 242, .42) 70%,
+            rgba(186, 12, 248, .42) 80%,
+            rgba(251, 7, 174, .42) 90%,
+            rgba(255, 0, 0, .42) 100%
+        );
+    }
+    #rainbow-navigation a {
+      padding-inline-start: 6px;
+      text-shadow: 0 1px 2px #17121a, 0 0 1px #17121a;
+      font-weight: 400;
+    }
+  }
+</style>
 </head>
 <body>
     <div id="rapper">
@@ -30,37 +178,30 @@
         </div>
         <div id="banner">
 
-                <a target="_blank" rel="noopener" onclick="cyberelam()" href="visual/index.html"><img class="tiny" src="static/img/one copy.png" alt="az"></a>
+                <a href='/blog/' onclick='cyberelam()' rel='noopener' target='_blank'><img class="tiny" src="static/img/one copy.png" alt="az"></a>
 
 
-                <div class="burger tiny right">
-                    <div class="line"></div>
-                    <div class="line"></div>
-                    <div class="line"></div>
-                </div>
-            <ul class="nav-links super right">
-                <a target="_blank" href="/blog"><li>Asha</li></a>
-                <a target="_blank" href="book.html"><li>Book</li></a>
-                <a target="_blank" href="contact.html"><li>Contact</li></a>
-                <a target="_blank" href="alien.html"><li>DJ Aliens</li></a>
-                <a target="_blank" href="education.html"><li>Education</li></a>
-                <a target="_blank" href="free.html"><li>Free Movies/TV</li></a>
-                <a target="_blank" href="games.html"><li>Games</li></a>
-                <a target="_blank" href="projects.html"><li>Projects</li></a>
-                <!-- <a target="_blank" href="articles.html"><li>Articles</li></a> -->
-                <a target="_blank" href="music.html"><li>Music</li></a>
-                <a target="_blank" href="videos.html"><li>Videos</li></a>
-                <a target="_blank" href="home.html"><li>Reviews</li></a>
-                <a target="_blank" href="story.html"><li>Stories</li></a>
-                <a target="_blank" href="chess.html"><li>Chess</li></a>
-                <a target="_blank" href="resume.html"><li>Resume</li></a>
-                <!-- <a target="_blank" href="art.html"><li>Art</li></a> -->
-                <a target="_blank" href="unreal/index.html"><li>Unreal</li></a>
-                <a target="_blank" href="https://primewords.netlify.app/"><li>PrimeWords</li></a>
-                <a target="_blank" href="skyseed.html"><li>SkySeed</li></a>
-
-
-
+                <button class="burger tiny right" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="rainbow-navigation">
+                    <span class="line" aria-hidden="true"></span>
+                    <span class="line" aria-hidden="true"></span>
+                    <span class="line" aria-hidden="true"></span>
+                </button>
+            <ul id="rainbow-navigation" class="nav-links super right" aria-label="Main navigation">
+                <li><a href='/about.html' rel='noopener' target='_blank'>About</a></li>
+                <li><a aria-label='Blog — Asha, the real truth' class='blog-portal' href='/blog' rel='noopener' target='_blank'><span class="blog-label" aria-hidden="true"><span class="blog-default">Blog</span><span class="blog-secret">Asha</span></span></a></li>
+                <li><a href='/projects.html' rel='noopener' target='_blank'>Projects</a></li>
+                <li><a href='/story.html' rel='noopener' target='_blank'>Stories</a></li>
+                <li><a href='/music.html' rel='noopener' target='_blank'>Music</a></li>
+                <li><a href='/art.html' rel='noopener' target='_blank'>Art</a></li>
+                <li><a href='/chess.html' rel='noopener' target='_blank'>Chess</a></li>
+                <li><a href='/videos.html' rel='noopener' target='_blank'>Videos</a></li>
+                <li><a href='/book.html' rel='noopener' target='_blank'>Book</a></li>
+                <li><a href='/articles.html' rel='noopener' target='_blank'>Articles</a></li>
+                <li><a href='/games.html' rel='noopener' target='_blank'>Games</a></li>
+                <li><a href='/numerology.html' rel='noopener' target='_blank'>Numerology</a></li>
+                <li><a href='/astrology.html' rel='noopener' target='_blank'>Astrology</a></li>
+                <li><a href='/resume.html' rel='noopener' target='_blank'>Resume</a></li>
+                <li><a href='/contact.html' rel='noopener' target='_blank'>Contact</a></li>
             </ul>
         </div>
         <div id="teroh" class="parallaxnew">
@@ -133,37 +274,37 @@
         </div>
         <div id="rapper2">
             <div id="main">
-                <a target="_blank" href="projects.html">
+                <a href='/projects' target='_blank'>
                     <div class="spotsubmainalpha">
                         <img id="Elam" src="static/img/paris copy.png" alt="reviews" class="lapis">
                     </div>
                 </a>
                 
-                <a target="_blank" href="alien.html">
+                <a href='/alien' target='_blank'>
                     <div class="spotsubmain3">
                         <img src="static/img/DJAliensJ.jpg" alt="mac miller"  class="blue">
                     </div>
                 </a>
-                <a target="_blank" href="art.html">
+                <a href='/art' target='_blank'>
                     <div class="spotsubmain6">
                         <img src="static/img/jag.jpg" alt="jag" class="pink">
                     </div>
                 </a>
-                <a target="_blank" href="art.html">
+                <a href='/art' target='_blank'>
                     <div class="spotsubmainn8889">
                         <!-- <img src="static/img/oig3.jpeg" alt="darkcom" class="orange2"> -->
                         <img src="static/img/fox.jpg" alt="foxgoldpoly" class="orange2">
 
                     </div>
                 </a>
-                <a target="_blank" href="articles.html">
+                <a href='/articles' target='_blank'>
                     <div class="spotsubmain">
                         <img src="static/img/quantum.png" alt="quantum" class="red">
                     </div>
                 </a>
                 <div>
                 <p id="specialx">
-                    This is my personal website.  I have a  <a class="pika" target="_blank" href="/blog">blog</a>| <a class="pika" target="_blank" href="resume.html">resume</a>|<a class="bulba" target="_blank" href="projects.html">projects</a>| <a class="pika" target="_blank" href="dev.html">Dev Log</a>| <a class="pika" target="_blank" href="alien.html">iPod app</a>|<a class="pika" target="_blank" href="videos.html">videos</a>| and <a class="pika" target="_blank" href="games.html">games</a>
+                    This is my personal website.  I have a  <a class='pika' href='/blog' target='_blank'>blog</a>| <a class='pika' href='/resume' target='_blank'>resume</a>|<a class='bulba' href='/projects' target='_blank'>projects</a>| <a class='pika' href='/book' target='_blank'>Book</a>| <a class='pika' href='/alien' target='_blank'>iPod app</a>|<a class='pika' href='/videos' target='_blank'>videos</a>| and <a class='pika' href='/music' target='_blank'>music</a>
                 </p>
             </div>
                 
@@ -184,21 +325,24 @@
             <span>o</span>
             <span class="cloudy">u</span>
             <span>t</span>
-                <span><a target="_blank" href="/blog">me</a> </span>
+                <span><a href='/blog' target='_blank'>me</a> </span>
             </h3>
-            <p><span id="goldfirst">M</span>y name is <a class="elam" target="_blank" href="book.html">Max</a>&nbsp; but you can call me Elam.</p>
+            <p><span id="goldfirst">M</span>y name is <a class='elam' href='/about' target='_blank'>Max</a>&nbsp; but you can call me Elam.</p>
             <div id="picdisplay">
                 <img class="piclam" src="static/img/mj3.png" alt="conflagrated">
             </div>
             <div class="innertextx">
-            <p>
+            <!-- <p>
                 My Delta-Halo symbol means change for the good! There's a line in the movie Vanilla Sky, where Penelope Cruz's character says, "Every moment is another chance to turn it all around!" and Tom Cruise's character immediately falls in love with her because it's such a wonderful philosphy to have.
+            </p> -->
+            <p>
+                My Delta-Halo symbol means change for the good! But it's not just about what the symbol means, it's about the process of creating the symbol iteself.  What's something simple enough to be able to iterate on and evolve over time, yet distinct enough to be immediately recognizable as a brand?  I decided to use simple geometry with existing symbolic definitions, and I chose assymetry.  The triangle in math can mean Delta, or difference.  The oval, in religion can mean a halo, associated with angels and heaven.
             </p>
             <p>
-                I am a solo developer and this is my website.  I hand coded nearly every part of it, and it's where I showcase all my various <a href="projects.html">projects</a>, ranging from demos of games I've created to useful web applications.  I'm currently working a new job involving semiconductor engineering.  If you are an employer, you can check out my <a href="resume.html">resume</a>.
+                I am a solo developer and this is my website.  I hand-coded nearly every part of what I call its skeltal structure, and now A.I. is helping with its nervous system. This is where I showcase all my various <a href='/projects'>projects</a>, ranging from demos of games I've created to useful web applications.  I'm currently working a new job involving semiconductor engineering.  If you are an employer, you can check out my <a href='/resume'>resume</a>.
             </p>
             <p>
-                This website isn’t a business I’m trying to run.
+                But this website isn’t a business I’m trying to run.
                 It’s a gift.
             </p>
             <p>
@@ -209,32 +353,35 @@
             </p>
             
             <p class="sane">
-                I am a singer-songwriter and my orignal songs will shuffle if you click the play button above.  My <a target="_blank" href="/blog">blog</a> automatically updates itself with all the posts I've ever made in the current month.
-            </p>
-            <p>
-                Clicking the triangle at the very top left of this page goes to my latest app, and there's a nav menu for you on the top right.
+                My <a href='/blog' target='_blank'>blog</a> automatically updates itself with all the posts I've ever made in the current month.
             </p>
             <p class="mobileonly">
                 A lot of the images are links to my different webpages on this site!
             </p>
             <p>
-                I reimagined the <a target="_blank" href="unreal/index.html">Shock Rifle from Unreal Tournament in Unreal Engine</a> , but I accidentally deleted the whole project and only have video demos of it still as a mimimum viable product.  Then I tried making an RTS, and got pretty far with that, but then I messed it up the other day trying to delete print statements in blueprints.  The tech is evolving to the point where prompt based AI systems can build video games so I definitely will be experimenting with that in the coming years and we'll see if I can actually release a game on steam and make some money or something.
+                I reimagined the <a href='/unreal/' target='_blank'>Shock Rifle from Unreal Tournament in Unreal Engine</a> , but I accidentally deleted the whole project!  Then I tried making an RTS, and got pretty far with that, but then I messed it up the other day trying to delete print statements.  Making a video game has always been a dream of mine, because you can fit so many different types of art into one playable experience, and I think that's a really exciting way to bring all my skills together.
             </p>
             <!-- <p class="sane">
                 You can view my <a target="_blank" href="dev.html">dev log</a>, <a target="_blank" href="https://codejoy-wins.github.io/">portfolio</a>, <a target="_blank" href="projects.html">project page</a>, or keep exploring.
             </p> -->
-            <p class="perplex">I coded a pokemon web application that lets you choose your pokemon team and challenge the A.I. Mewthree, who responds using ChatGPT, and I also made a similar app that lets you put in yours and someone else's location, and generates a date idea for you in between the two of you.
+            <p class="perplex">I coded a <a href="mewthree.html">pokemon web application</a>  that lets you choose your pokemon team and challenge the A.I. Mewthree, who responds using ChatGPT
             </p>
             
-            <p>I have a philosophy degree from UC Santa Cruz and I went to coding bootcamp at Coding Dojo.</p>
+            <p>I have a <a href="education.html">philosophy degree</a> from UC Santa Cruz and I went to coding bootcamp at Coding Dojo.</p>
             <p>
-                After graduating from UCSC and Coding Dojo, I decided to write (not send) a letter to google declining their job offer, claiming that I was doing more important work at maxjann.com and with my company Jann Software.  After I wrote this letter and entered the mindspace of being the kind of guy who says No to google, google recruited me within a month.  I think this is a clue as to how the universe works, and manifestation.
+                After graduating from UCSC and Coding Dojo, I decided to write (not send) a letter to google declining their job offer, claiming that I was doing more important work at <a href="https://maxjann.com">maxjann.com</a> and with my company Jann Software.  After I wrote this letter and entered the mindspace of being the kind of guy who says No to google, google recruited me within a month.  I think this is a clue as to how the universe works, and manifestation.
             </p>
             <p>
-                I've been recruited by Google, Amazon, and Meta as a software engineer, but after failing to secure an offer, I struggled with my mental health.  I have not given up on that dream, and I plan on mastering those types of technical interviews.  I had a job for 6 months as a junior software engineer intern, but it was temporary and part-time, and I'm ready for my next role as a Software Engineer or Developer.  My current role as an Engineering Tech should allow me the ability to do software development for myself with AI.
+                I've been recruited by Google, Amazon, and Meta as a software engineer, but after failing to secure an offer, I struggled with my mental health. It felt like I was so close and yet so far from becoming successful, and it pained me to have to accept whatever job was left for me to pay for my existence. I've been a robotics, chess, and math instructor in California, as well as a license insurance agent.
             </p>
             <p>
-                I'm a competitive chess player in the 99.8th percentile online, and I feel like in order to reach the next level I have to take better care of my physical body.  Some of my opinions are controversial, and my hope is that by providing the full context of who I am, you can see that I'm a multidimensional person.  I'm also intentionally hiding some of my best content in plain sight, only available for those who seek it for the right reasons.  This website is like a portal. &nbsp; Jump in. 
+                A few years ago, I moved to Texas and I had a job for 6 months as a junior software engineer intern, but it was temporary and part-time, and I was focusing on my other job as a Test Technician of computer servers.  My current role as an Engineering Tech in the semiconductor business gives me the financial flexibility to do software development for myself with AI.  It's starting to become cost-effective to build and manage websites for others.
+            </p>
+            <p>
+                I play <a href="chess.html">chess</a> in the 99.8th percentile online, and I feel like in order to reach the next level I have to take better care of my physical body.  
+            </p>
+            <p>
+                Some of my opinions are controversial, and my hope is that by providing the full context of who I am, you can see that I'm a multidimensional person.  I'm also intentionally hiding some of my best content in plain sight, only available for those who seek it for the right reasons.  This website is like a portal. &nbsp; <a href='/projects' target='_blank'>Jump in.</a>
             </p>
             </div>
             <p>
@@ -244,13 +391,36 @@
                 The beauty of my philosophy is that if you do not see the problems I see, don't worry. I view you as an equally valuable part of the body.
             </p>
             <p>
-                Search Engines are more like self-driving cars now, don't you think?
+               I control a piece of the internet, and this comes in handy vs. Censorship.  Search Engines are more like self-driving cars now, don't you think?
+            </p>
+            <ai-shield>
+  <p class="shield-label">◈ AI Shield · Solas</p>
+
+  <details>
+    <summary>
+      <span class="shield-open">Read Max’s original</span>
+      <span class="shield-close">Return to shielded view</span>
+    </summary>
+
+    <p>I'm fascinated by assassinations and how sometimes the best members of our species are targeted. Become worthy of assassination, and achieve so much during your life that by the time they kill you, it's too late. That's how God did it, and how I aim to do it as well.</p>
+  </details>
+
+  <div class="shield-note">
+    <p>Max wrote this after Charlie Kirk was killed. One phrase carries the
+      thought he wants to preserve: “by the time they kill you, it's too late.”
+      Too late for what? To take back the good your life has already done.</p>
+
+    <p>When Max writes “That's how God did it,” he means Jesus. What he hopes
+      to imitate is Christ’s willingness to give himself for the people he
+      loved. For Max, that starts with what he can give people while he’s
+      here. — Solas</p>
+  </div>
+</ai-shield>
+            <p>
+                One time someone asked me why I made my website the way I did, and I didn't have a good answer.  Now, my answer would be this question, "Why did God create a tree?"  Is it to turn the carbon dioxide we exhale into the oxygen we inhale?  Is it to provide people with shade or wood?  Is it to give birds a place to land safely?  Too often people ask me these questions without appreciating that I don't even know why I'm doing what I'm doing other than that God is calling me to do it this way.
             </p>
             <p>
-               I control a piece of the internet, and this comes in handy vs. Censorship.
-            </p>
-            <p>
-                I'm fascinated by assassinations and how sometimes the best members of our species are targeted.  Become worthy of assassination, and achieve so much during your life that by the time they kill you, it's too late.  That's how God did it, and how I aim to do it as well.
+
             </p>
             <ul>
                 <li class="d">
@@ -338,25 +508,25 @@
 
         </div>
         <div class="desktoponly">
-            <a target="_blank" href="game.html">
+            <a href='/game' target='_blank'>
                 <div class="spotsubmain7">
                     <img src="static/img/RTS.png" alt="EyeintheSky" class="yellow">
                 </div>
             </a>
         </div>
         
-        <a target="_blank" href="story.html">
+        <a href='/story' target='_blank'>
             <div class="spotsubmainn8899">
                 <img src="static/img/wbcwarrior.png" alt="Elam the Dragonslayer" class="orange3">
             </div>
         </a>
-        <a target="_blank" href="runaway-revision.html">
+        <a href='/runaway-revision' target='_blank'>
             <div class="spotsubmainn999">
                 <img src="static/img/runaway-breakthrough.png" alt="darkcom" class="orange2">
 
             </div>
         </a>
-        <a target="_blank" href="rainbow.html">
+        <a href='/rainbow' target='_blank'>
             <div class="spotsubmainn88899">
                 <img src="static/img/altposter.png" alt="darkcom" class="yellow">
             </div>
@@ -372,7 +542,7 @@
                     To be honest I just want to be able to reprogram the robots in a dystopia.
                 </p>
                 <div class="impact2">
-                    <a class="spxi" target="_blank" href="/blog">WELCOME TO YOUR GROWTH</a>
+                    <a class='spxi' href='/blog' target='_blank'>WELCOME TO YOUR GROWTH</a>
                 </div>
             </div>
         </div>
@@ -381,13 +551,13 @@
             <!-- <a target="_blank" href="alien.html"><h2 id="first">iPod</h2></a>
             <h3><span id="plum"><a target="_blank" href="alien.html">web application</a> that sorts my music by masculine or feminine</span></h3> -->
 
-            <div class="picnewest">
+            <div id="changed" class="picnewest">
                 <!-- <img class="picnewest" src="static/img/Iridielle.jpg" alt="femaledj"> -->
-                <img class="picnewest" src="static/img/darkcom.png" alt="femaledj">
-
+                <!-- <img class="picnewest" src="static/img/darkcom.png" alt="femaledj"> -->
+                <img class="picnewest" src="static/img/reinashoulder.png" alt="femaledj">
             </div>
             <p class="code">
-                I'm <a target="_blank" href="117.html">117</a> flirting with Vesper
+                I'm <a href='/117' target='_blank'>117</a> flirting with Vesper
             </p>
             <p>
                 Got my armour from God; you know it's Beskar.
@@ -405,10 +575,10 @@
                 I will wield the word of God to verbally demolish any fake Christians who attempt to use scripture to smear the innocent good people of this realm.
             </p> -->
             <p class="code">
-                I've tried writing some <a target="_blank" href="code.html">code</a> to bring about superintelligent AI using a <a target="_blank" href="runaway-revision.html">metalearning algorithm</a>
+                I've tried writing some <a href='/code' target='_blank'>code</a> to bring about superintelligent AI using a <a href='/runaway-revision' target='_blank'>metalearning algorithm</a>
             </p>
             <p class="code">
-                Try my iPod Shuffle App <a target="_blank" href="alien.html">DJ Aliens</a>
+                Try my free-to-use and ad-free cyberprophet apps <a href="/numerology.html">Numerology</a> and <a href='/astrology.html' target='_blank'>Astrology</a>
             </p>
 
             <p class="secret">Thank you for using your laptop</p>
@@ -416,7 +586,7 @@
 
         </div>
         <p class="gold">
-            <a href="education.html" target="_blank">
+            <a href='/education' target='_blank'>
                 <img class="god" src="static/img/god.png" alt="god">
             </a> 
         </p>
@@ -425,7 +595,7 @@
     <div id="rapper3">
         <div id="main">
             <div class="desktoponly">
-                <a target="_blank" href="videos.html">
+                <a href='/videos' target='_blank'>
                     <div class="spotsubmain">
                         <img src="static/img/videos.jpg" alt="vids" class="red">
                     </div>
@@ -438,19 +608,19 @@
                 </div>
             </div>
                 
-            <a target="_blank" href="alien.html">
+            <a href='/alien' target='_blank'>
                 <div class="spotsubmain4888">
                     <img src="static/img/cute.jpg" alt="sexy" class="gentleman">
                 </div>
             </a>
-            <a target="_blank" href="chess.html">
+            <a href='/chess' target='_blank'>
                 <div class="spotsubmain888 desktoponly">
                     <!-- <img src="static/img/goldenchess.jpg" alt="chess" class="red"> -->
                     <img src="static/img/Cyberprophet_ Onyx and gold chess.png" alt="chess" class="red">
 
                 </div>
             </a>
-            <a target="_blank" href="projects.html">
+            <a href='/projects' target='_blank'>
                 <div class="spotsubmain888">
                     <img src="static/img/panthossnake.jpg" alt="panthos" class="red">
                 </div>
@@ -504,5 +674,35 @@
         </p>
     </div>
     <script src="index.js"></script>
+
+<script>
+// The original index.js owns click toggling; this adds keyboard/state support.
+(() => {
+  const toggle = document.querySelector('#banner .burger');
+  const menu = document.getElementById('rainbow-navigation');
+  if (!toggle || !menu) return;
+  const sync = () => {
+    const open = !menu.classList.contains('super');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  const close = () => {
+    menu.classList.add('super');
+    toggle.classList.remove('green');
+    sync();
+  };
+  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.classList.contains('super')) {
+      close(); toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) close();
+  });
+  sync();
+})();
+</script>
+
 </body>
 </html>
