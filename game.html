@@ -1,72 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Design</title>
-    <link rel="stylesheet" href="static/css/games.css">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" type="image/png" href="static/img/mj3.png"/>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200&display=swap" rel="stylesheet">
-
-
-    <script src="game.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1019">
+<meta name="description" content="Godlike Games, the solo game studio of Maxwell Jann. Watch two Unreal Engine playthroughs and meet Reina Ryder in Delta Halo concept art.">
+<title>Godlike Games · Jann Software</title>
+<style>
+:root {color-scheme:dark;--ink:#0a1019;--paper:#faf3e1;--gold:#e6c181;--muted:#bac0cc;--line:#373e49;--serif:Georgia,'Times New Roman',serif}
+* {box-sizing:border-box}
+body {margin:0;background:var(--ink);color:var(--paper);font:1rem/1.65 system-ui,sans-serif}
+a {color:inherit;text-decoration:none}
+a:hover {color:var(--gold)}
+a:focus-visible {outline:3px solid var(--gold);outline-offset:5px}
+.wrap {width:min(89%,83rem);margin-inline:auto}
+header,footer,.bar {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header {padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.brand,.label {font-size:.72rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.brand,.label,.textlink {color:var(--gold)}
+header nav {display:flex;gap:clamp(1rem,3vw,3rem);font-size:.85rem}
+.hero {position:relative;isolation:isolate;background:#122031;overflow:hidden;border-bottom:1px solid #806b49}
+.hero img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.scene {position:absolute;inset:0 0 0 22%;z-index:-2}
+.scene::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#122031 0%,rgba(18,32,49,.87) 12%,transparent 44%),linear-gradient(0deg,rgba(10,16,25,.5),transparent 38%)}
+.hero-copy {padding-block:clamp(4rem,8vw,8rem);width:39%}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:var(--serif);font-weight:400;line-height:1.05}
+h1 {font-size:clamp(4rem,7.8vw,8.6rem);letter-spacing:-.065em;margin:.15em 0 .25em}
+h1 span {display:block;font-style:italic;color:var(--gold)}
+.hero-copy p:not(.label) {max-width:28ch;color:#f5f0e7}
+.button {display:inline-flex;align-items:center;gap:.7rem;background:var(--gold);color:#18202b;padding:.65rem 1.15rem;margin-top:1.5rem;font-weight:650;font-size:.9rem}
+.button:hover {background:#ffe4aa;color:#101822}
+section[id] {scroll-margin:1.5rem}
+.work {padding-block:clamp(3rem,6vw,6rem)}
+h2 {font-size:clamp(2.4rem,4.7vw,5rem);letter-spacing:-.055em;margin:.15em 0 .22em}
+.intro,.desc,.note p:not(.label) {color:var(--muted)}
+.films {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3.5vw,4rem);margin-top:2rem}
+.player {width:100%;aspect-ratio:16/9;border:1px solid var(--line);display:block;background:#111c2a}
+.bar {margin-top:1.25rem}
+.textlink {font-size:.84rem}
+h3 {font-size:clamp(2.1rem,3.3vw,3.5rem);letter-spacing:-.04em;margin:.2em 0}
+.desc {max-width:52ch}
+.next {background:linear-gradient(125deg,#132336,#111822 65%);border-block:1px solid var(--line)}
+.feature {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(2rem,7vw,7rem);padding-block:clamp(2.2rem,5vw,5rem);max-width:67rem}
+.feature img {width:100%;height:auto;display:block;border:1px solid #716347}
+.note {max-width:34rem}
+.note p + p {margin-top:1rem}
+.sign {display:block;margin-top:1.3rem;color:var(--gold);font:italic 1.45rem var(--serif)}
+footer {padding-block:1.7rem;color:var(--muted);font-size:.9rem}
+footer a {color:var(--gold)}
+@media(max-width:48rem){
+ .hero {display:flex;flex-direction:column}
+ .scene {position:relative;inset:auto;z-index:0;order:0}
+ .scene img {height:auto}
+ .scene::after {display:none}
+ .hero>.wrap {order:1}
+ .hero-copy {width:100%;padding-block:1.6rem 2rem}
+ h1 {font-size:clamp(2.9rem,10vw,5rem);margin:.12em 0 .18em}
+ h1 span {display:inline}
+ .hero-copy p:not(.label) {max-width:40ch}
+ .films {grid-template-columns:1fr;gap:2.6rem}
+ .feature {grid-template-columns:1fr;gap:1.7rem}
+ .feature img {max-width:24rem;margin:auto}
+ header {flex-wrap:wrap}
+ footer {align-items:start;flex-wrap:wrap}
+}
+</style>
 </head>
-<div id="nav">
-    <div class="option"><a href="alien.html">DJ Aliens</a></div>
-    <div class="option"><a href="/blog">Blog</a></div>
-    <div class="option"><a href="story.html">Story</a></div>
-    <div class="option"><a href="chess.html">Chess</a></div>
-    <div class="option"><a href="web.html">Web Development</a></div>
-    <div class="option"><a href="/articles.html">Articles</a></div>
-    <div class="option"><a href="shop.html">Shop</a></div>
-    <div class="option"><a href="welcome.html">Welcome</a></div>
-    <div class="option"><a href="music.html">Music</a></div>
-    <div class="option"><a href="education.html">Education</a></div>
-    <div class="option"><a href="poem.html">Poem</a></div>
-    <div class="option"><a href="home.html">Reviews</a></div>
-    <div class="option"><a href="videos.html">Videos</a></div>
-    <div class="option"><a href="art.html">Art</a></div>
-    <div class="option"><span class="current">Game Design</span></div>
-</div>
 <body>
-    
-    <div id="rapper10">
-        <div id="game">
-            <iframe frameborder="0" src="https://itch.io/embed-upload/932686?color=333333" allowfullscreen="" width="100%" height="788"><a href="https://codejoy-wins.itch.io/starbros">Play Starbros on itch.io</a></iframe>
-        </div>
-        
-        <div id="dev">
-            <div class="game">
-                <h5 onclick="ghost()">I am Ghost</h5>
-                <h5 onclick="starsenal()">Starsenal</h5>
-                <h5 onclick="fps()">FPS</h5>
-                <h5 onclick="mad()">Mad Portfolio</h5>
-                <h5 onclick="rga()">Red Grass Island</h5>
-                <h5 onclick="starbros()">Starbros</h5>
-                <a target="_blank" href="cards.html"><h5>Cards</h5></a>
-                <a target="_blank" href="new.html"><h5>God Game</h5></a>
-                <a target="_blank" href="mewthree.html"><h5>Pokedex</h5></a>
-                <a target="_blank" href="https://keen-pare-61d7ca.netlify.app/"><h5>DBZ</h5></a>
-                <a target="_blank" href="unreal/index.html"><h5>Unreal Shock Rifle Demo 2025</h5></a>
-
-
-            </div>
-            <div id="instructions">
-                <h4>Starbros Instructions</h4>
-                <p>This is the first game I ever designed and still my best.</p>
-                <p>wasd or arrow keys move.  Jump is w up or space bar.  I recommend using wasd and the space bar.</p>
-                <p>I coded it so that you can only jump once in mid air.  You cannot jump again until you hit the "Ground".  I made every object in the game count as the "Ground" so you can spam the space bar in mid air and if you hit something you can double jump.</p>
-                <p>If you can't figure it out there is a youtube demo of it below.</p>
-                <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/yxxDWVSn93c" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                <br>
-            </div>
-            
-
-        </div>
-    </div>
-    
-</body>
-</html>
+<header class="wrap"><a class="brand" href="/">Jann Software</a><nav aria-label="Showcase"><a href="#games">Playthroughs</a><a href="#delta">Delta Halo</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="studio">
+<div class="scene"><img src="static/img/gg.jpeg" width="1671" height="941" fetchpriority="high" alt="Reina Ryder shoulders a jeweled sword beside a snarling jaguar."></div>
+<div class="wrap"><div class="hero-copy">
+<p class="label">Maxwell Jann · Solo developer</p>
+<h1 id="studio">Godlike <span>Games</span></h1>
+<p>Godlike Games is the game side of Jann Software. It’s just me, building games in my free time.</p>
+<a class="button" href="#games"><span aria-hidden="true">▶</span> Watch the playthroughs</a>
+</div></div></section>
+<section class="work wrap" id="games" aria-labelledby="demos">
+<p class="label">Unreal Engine 5.5</p><h2 id="demos">Developer playthroughs</h2>
+<p class="intro">Two games I built in Unreal. Here’s me beating each one, start to finish.</p>
+<div class="films">
+<article>
+<iframe class="player" loading="lazy" src="https://www.youtube.com/embed/G1wV5d4H7eI?si=WiMau2NdlpVjVt7k" title="Shock Rifle full developer playthrough" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="bar"><p class="label">First-person shooter</p><a class="textlink" href="https://www.youtube.com/watch?v=G1wV5d4H7eI" aria-label="Watch Shock Rifle on YouTube">YouTube ↗</a></div>
+<h3>Shock Rifle</h3><p class="desc">A shock core can set off the next one or launch me across the map. The goal is to take out the generators before I run out of lives.</p></article>
+<article>
+<iframe class="player" loading="lazy" src="https://www.youtube.com/embed/E-Ua4R6nJT0?si=5K9RndHisbPwX_mo" title="Eye in the Sky full developer playthrough" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="bar"><p class="label">Real-time strategy</p><a class="textlink" href="https://www.youtube.com/watch?v=E-Ua4R6nJT0" aria-label="Watch Eye in the Sky on YouTube">YouTube ↗</a></div>
+<h3>Eye in the Sky</h3><p class="desc">Metal Fatigue made me want to build a real-time strategy game of my own. Eye in the Sky is my take on a spiritual successor.</p></article>
+</div></section>
+<section class="next" id="delta" aria-labelledby="concept"><div class="feature wrap">
+<img loading="lazy" src="static/img/dh.jpeg" width="1024" height="1536" alt="Delta Halo concept poster with Reina Ryder and her jaguar on a throne above the clouds.">
+<div class="note"><p class="label">Next game · Concept art</p><h2 id="concept">Delta Halo</h2>
+<p>Meet Reina Ryder, the rainbow-haired lead of my next game. This is how I picture her world.</p>
+<p>I started making games at Coding Dojo. My first players were sitting right there in my bootcamp cohort, playing what I’d built. Seeing someone else at the controls is still one of my favorite parts of making a game.</p>
+<p>I’m proud of how far I’ve come on my own, from those first browser games to finishing two games in Unreal. I’m excited to see where Reina takes me next.</p>
+<span class="sign">Max Jann</span></div></div></section>
+</main>
+<footer class="wrap"><span>Godlike Games · Jann Software</span><a href="arcade.html">Play the early games in the Arcade →</a></footer>
+</body></html>
