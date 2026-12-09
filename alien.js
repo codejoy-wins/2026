@@ -1683,7 +1683,7 @@ const pauseplay =()=>{
 
 const blog =()=>{
     document.getElementById("switch").innerHTML=`
-    Freedom
+    Ali3n
     `;
 }
 const alien=()=>{
