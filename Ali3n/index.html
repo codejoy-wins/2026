@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<title>DJ ALI3N · Jann Software</title>
+<link rel="icon" href="/static/img/mj3.png"><link rel="stylesheet" href="alien.css">
+<script src="tracks.js" defer></script><script src="player.js" defer></script>
+</head>
+<body><header><a href="/" class="brand"><span aria-hidden="true">△</span> Jann Software</a><a class="archive" href="/alien">Original DJ Aliens ↗</a></header>
+<main>
+<div class="mast"><h1>DJ ALI<b>3</b>N</h1><p>Tap a DJ to play a random track.<br> Tap again for the next one.</p></div>
+<section class="hosts" aria-label="Choose your DJ">
+<button class="host" data-dj="Vesper" aria-label="Shuffle Vesper’s tracks"><img src="assets/dj-0.webp" alt="Vesper at a gold and violet orbital turntable" fetchpriority="high"><span class="caption"><span class="channel">Channel A</span><strong>Vesper</strong><span class="count"></span></span><span class="pick" aria-hidden="true">↗</span></button>
+<button class="host" data-dj="Vector" aria-label="Shuffle Vector’s tracks"><img src="assets/dj-1.webp" alt="Vector mixing at an emerald-lit console" fetchpriority="high"><span class="caption"><span class="channel">Channel B</span><strong>Vector</strong><span class="count"></span></span><span class="pick" aria-hidden="true">↗</span></button>
+</section>
+<section class="deck" aria-label="Music player">
+<canvas id="spectrum" aria-hidden="true"></canvas>
+<div class="console">
+<div class="record"><div id="sleeve" aria-hidden="true"><span>Ⅲ</span><img id="art" hidden alt=""></div><div class="meta" aria-live="polite"><span id="state" class="label">Standby</span><h2 id="title">Choose your DJ</h2><p id="artist"></p></div></div>
+<div class="transport"><button id="play" aria-label="Play music" title="Play music">▶</button><button id="skip" title="Shuffle next track" aria-label="Shuffle next track">⏭</button></div>
+<label class="volume"><span class="label">Volume</span><input id="volume" aria-label="Volume" type="range" min="0" max="100" value="75"></label>
+</div><div class="timeline"><time id="elapsed">0:00</time><input id="seek" aria-label="Track position" type="range" min="0" max="100" value="0" step=".1" disabled><time id="duration">–:––</time></div>
+<p id="message" role="status" hidden></p></section>
+<details id="log"><summary>Session history</summary><ol id="history"><li>Your played tracks appear here.</li></ol></details>
+</main><audio id="music" preload="none"></audio><noscript>Enable JavaScript to play the DJ sets.</noscript></body></html>

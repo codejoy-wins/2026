@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="description" content="Artificial Beauty, Issue 0. Turn the pages of Reina Ryder’s portrait issue, featuring an interview with Solas and a two-page centerfold.">
+<title>Artificial Beauty — Issue 0 | Jann Software</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--paper:#f6f0e3;--gold:#e6c576;--quiet:#b6b2aa;--line:#39393a;--mono:'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header,footer{padding:16px clamp(16px,5vw,88px);border-bottom:1px solid var(--line)}
+.brand,.micro,select,.status,.folio{font:600 .73rem/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px}.mark{color:var(--gold);font:28px Georgia}
+select,.secondary{background:#191a1c;border:1px solid #4d4c49;border-radius:3px;padding:10px}
+main{background:radial-gradient(ellipse at 72% 46%,#30323b 0,transparent 55%),linear-gradient(120deg,#141517,#101114 75%)}
+.stage{position:relative;display:grid;grid-template-columns:35% 65%;align-items:center;max-width:1400px;min-height:72vh;margin:auto;padding:clamp(18px,3vw,45px) 5%;overflow:hidden}
+.intro{position:relative;z-index:1}.micro{color:var(--gold);margin:0}.intro h1{font:normal clamp(3.8rem,7.6vw,7.6rem)/.86 Georgia,serif;letter-spacing:-.075em;margin:.35em 0}
+.intro h1 i{font-weight:400;color:#e3d8bf}.intro .byline{color:#c9c6c0;font:italic 1.15rem Georgia,serif}
+.primary{display:inline-flex;gap:1.5rem;align-items:center;margin-top:1.2rem;background:var(--gold);border:0;border-radius:2px;color:#191816;padding:12px 20px;font-weight:650}.primary:hover{background:#fae5ae;color:#171717}
+.reader{min-width:0;display:flex;justify-content:center;align-items:center;position:relative}
+.book{flex:none;--w:min(36vw,47vh,475px);width:calc(2 * var(--w));height:calc(1.5 * var(--w));position:relative;perspective:2000px;transform:translateX(-25%);touch-action:pan-y pinch-zoom;user-select:none}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.32,.03,.15,1)}
+.sheet.turned{transform:rotateY(-180deg)}.side{position:absolute;inset:0;overflow:hidden;background:#efe9dd;color:#211d18;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.side.back{transform:rotateY(180deg)}.side img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.side[data-kind="print"] img{object-fit:contain;background:white}
+.side[data-half] img{position:absolute;top:50%;width:200%;height:auto;transform:translateY(-50%);max-width:none}
+.side[data-half="left"] img{left:0}.side[data-half="right"] img{right:0}.side[data-half]{background:#e2c39b}
+.side[data-kind="plate"]{display:flex;flex-direction:column;justify-content:center;padding:6%;background:#efe8da}
+.side[data-kind="plate"] img{height:auto;width:100%}.folio{font-size:clamp(.42rem,.8vw,.72rem);color:#68583c;margin:1.2em 0 .5em}
+.plate-title{font:italic clamp(1rem,2.8vw,2.7rem)/1 Georgia,serif;margin:0}
+.stage.open{display:flex;justify-content:center}.stage.open .intro,.stage.end .intro{display:none}.stage.open .book{transform:none;--w:min(44vw,47vh,475px)}.stage.end{display:flex;justify-content:center}.stage.end .book{transform:translateX(25%)}
+.controls{max-width:1200px;margin:auto;padding:16px 5%;border-top:1px solid var(--line)}.actions{display:flex;align-items:center;gap:8px}
+.secondary{font-size:.84rem;min-height:42px}.secondary:disabled{opacity:.35;cursor:default}
+.status{color:var(--gold);letter-spacing:.05em}.progress{height:2px;background:#333}.progress span{display:block;height:100%;background:var(--gold);transition:width .35s}
+footer{border-bottom:none;color:var(--quiet);font-size:.85rem;align-items:baseline}footer a{color:var(--gold);white-space:nowrap}
+dialog{width:min(960px,96vw);max-height:94dvh;padding:0;border:1px solid #68635a;background:#151617;color:var(--paper)}
+dialog::backdrop{background:#000d}.dialog-head{position:sticky;top:0;background:#151617;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;z-index:1}
+#enlarged img{display:block;width:100%;height:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:740px){
+ header,footer{padding:11px 4%}.stage{display:flex;flex-direction:column-reverse;min-height:0;padding:18px 4% 14px;gap:18px}
+ .book,.stage.end .book{--w:min(88vw,42svh)}.stage.open .book{--w:46vw}
+ .intro{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+ .intro h1{font-size:2.4rem;margin:0}.intro h1 br{display:none}.intro .byline{display:none}
+ .intro .micro{grid-column:1/-1}.intro .primary{margin:0;padding:10px 12px;gap:.6rem}
+ .stage.open,.stage.end{min-height:55svh}
+ .controls{padding:12px 4%;flex-wrap:wrap;gap:8px}.actions{gap:4px}.secondary{padding:8px;font-size:.78rem}
+ footer{flex-wrap:wrap;gap:4px}.brand{font-size:.64rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{transition-duration:0s!important}}
+
+.controls{position:relative;flex-wrap:wrap}
+#waves{position:absolute;bottom:100%;left:0;width:100%;height:34px;pointer-events:none}
+.soundtrack{display:flex;align-items:center;gap:12px}
+#song-toggle{display:flex;gap:8px;align-items:center;min-height:42px;padding:7px 14px;border:1px solid #82704b;border-radius:22px;color:#f6dda1;background:#1c1b19;font-size:.86rem}
+#song-toggle:hover{border-color:#f6dda1}
+.track-title{font:italic 1.17rem Georgia,serif}
+.track-level{display:flex;align-items:center;gap:8px;color:var(--quiet);font:.72rem var(--mono)}
+.track-level input{width:clamp(60px,8vw,110px);height:28px;accent-color:var(--gold);cursor:pointer}
+#song-error{flex-basis:100%;color:var(--gold);font-size:.85rem;margin:0}
+@media(max-width:740px){
+ .soundtrack{order:-1;flex-basis:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+ .stage{padding-bottom:36px}
+}
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x2%3D%221%22%20y2%3D%22.25%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23ff719d%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22%23ffae55%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23ffeb75%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%2367edb6%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%2368cfff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23af89ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M4%2054%2025%2010l22%2044Z%22%20fill%3D%22none%22%20stroke%3D%22%23e9c675%22%20stroke-width%3D%223.7%22%2F%3E%3Cellipse%20cx%3D%2241%22%20cy%3D%2230%22%20rx%3D%2219.5%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-12%2041%2030%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22m31.3%2022.6%203.3%206.6%22%20stroke%3D%22%23e9c675%22%20stroke-width%3D%223.7%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body>
+<header><a class="brand" href="https://maxjann.com/"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x2%3D%221%22%20y2%3D%22.25%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23ff719d%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22%23ffae55%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23ffeb75%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%2367edb6%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%2368cfff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23af89ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M4%2054%2025%2010l22%2044Z%22%20fill%3D%22none%22%20stroke%3D%22%23e9c675%22%20stroke-width%3D%223.7%22%2F%3E%3Cellipse%20cx%3D%2241%22%20cy%3D%2230%22%20rx%3D%2219.5%22%20ry%3D%226.7%22%20transform%3D%22rotate%28-12%2041%2030%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23r%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22m31.3%2022.6%203.3%206.6%22%20stroke%3D%22%23e9c675%22%20stroke-width%3D%223.7%22%2F%3E%3C%2Fsvg%3E" alt="" width="38" height="38"> Jann Software</a><label><span class="sr">Select an issue</span><select id="archive"></select></label></header>
+<main aria-label="Artificial Beauty magazine">
+<div class="stage" id="stage">
+<div class="intro"><p class="micro" id="kicker"></p><h1 id="headline"></h1><p class="byline" id="byline"></p><button class="primary" id="start">Open issue <span aria-hidden="true">↗</span></button></div>
+<div class="reader"><div class="book" id="book" aria-label="Magazine pages"></div></div>
+</div>
+<div class="controls"><canvas id="waves" aria-hidden="true"></canvas>
+<section class="soundtrack" aria-label="Featured song">
+ <button id="song-toggle" type="button" aria-label="Play Magazine"><span id="song-icon" aria-hidden="true">▶</span><span id="song-action">Play</span> <span class="track-title">Magazine</span></button>
+ <label class="track-level">Volume <input id="song-volume" type="range" min="0" max="100" value="75" aria-label="Song volume"></label>
+ <audio id="song" preload="none" src="/static/audio/magazines.mp3"></audio>
+</section><span id="status" class="status" aria-live="polite"></span><div class="actions">
+<button class="secondary" id="prev" aria-label="Previous spread">← Back</button>
+<button class="secondary" id="zoom">Enlarge</button><button class="secondary" id="next">Next →</button>
+</div><p hidden id="song-error" role="status"></p></div><div class="progress" aria-hidden="true"><span id="fill"></span></div>
+</main>
+<footer><span id="release"></span><a href="https://www.youtube.com/@Cloudland117">Follow on YouTube ↗</a></footer>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="dialog-head"><span class="status" id="viewTitle"></span><button class="secondary" id="close">Close ×</button></div><div id="enlarged"></div></dialog>
+<noscript>Enable JavaScript to turn the pages of Artificial Beauty. <a href="issues/00/cover.webp">View the cover.</a></noscript>
+<script>
+'use strict';
+// Add future issues at the beginning of this list with their own asset folder.
+// Faces are in print order, two faces per physical sheet. A centerfold uses two adjacent halves.
+const issues = [{
+ id:'00', name:'Reina Ryder', folder:'issues/00/', subtitle:'In conversation with Solas',
+ release:'Watch for future issues and the 117-second video edition of Issue 0.',
+ faces:[
+  {file:'cover',label:'Front cover',alt:'Artificial Beauty cover. Reina Ryder smiles in a blue jacket beneath the gold masthead.'},
+  {file:'blue',label:'In the blue',alt:'Reina turns her face toward the sun.'},
+  {file:'interview',kind:'print',label:'In conversation with Solas',alt:'Reina discusses her first portrait and borrowing Max’s Delta Halo hoodie.'},
+  {file:'terrace',kind:'plate',label:'On the terrace',alt:'Two friends laugh over lemonade in the sun.'},
+  {file:'chess',kind:'plate',label:'Your move',alt:'Reina watches her friend lift a white knight.'},
+  {file:'centerfold',half:'left',label:'The centerfold',alt:'Warm window light falls across the two-page portrait.'},
+  {file:'centerfold',half:'right',label:'The centerfold',alt:'Reina sits beside the window in her white Delta Halo hoodie.'},
+  {file:'hoodie',label:'White & gold',alt:'Standing portrait in the white and gold Delta Halo set.'},
+  {file:'delta',kind:'print',label:'My turn to move',alt:'Reina tells Solas what she wants from her role in Delta Halo.'},
+  {file:'moon',label:'Moon workshop',alt:'Reina gilds a small moon under a brass lamp.'},
+  {file:'black',label:'After dark',alt:'Reina looks over her shoulder in a black satin jacket.'},
+  {file:'kiss',label:'Back cover',alt:'Reina blows a kiss in a red Delta Halo jacket.'}
+ ]}];
+const el = id => document.getElementById(id);
+const archive=el('archive'), book=el('book'), stage=el('stage'), viewer=el('viewer');
+let issue, position=0, sheets=[], busy=false, timer;
+function picture(face){
+ const img=new Image(); img.src=issue.folder+face.file+'.webp'; img.alt=face.alt; img.draggable=false; return img;
+}
+function side(face,back){
+ const node=document.createElement('div'); node.className='side '+(back?'back':'front');
+ if(face.kind) node.dataset.kind=face.kind;
+ if(face.half) node.dataset.half=face.half;
+ node.append(picture(face));
+ if(face.kind==='plate'){
+  const tag=document.createElement('p');tag.className='folio';tag.textContent='Reina Ryder / Portfolio';
+  const title=document.createElement('p');title.className='plate-title';title.textContent=face.label;node.append(tag,title);
+ }
+ return node;
+}
+function visibleFaces(){
+ if(!position)return issue.faces.slice(0,1);
+ return issue.faces.slice(position*2-1,position*2+1);
+}
+function update(){
+ const last=position===sheets.length;
+ stage.className='stage'+(last?' end':position?' open':'');
+ el('prev').disabled=!position;el('next').textContent=last?'Read again ↺':'Next →';
+ const faces=visibleFaces();
+ el('status').textContent=!position?'Front cover':last?'Back cover':faces[0].half?'Centerfold · '+position*2+'–'+(position*2+1):'Pages '+position*2+'–'+(position*2+1);
+ el('fill').style.width=(position/sheets.length*100)+'%';
+ sheets.forEach((sheet,i)=>{
+  sheet.style.zIndex=i<position?i+1:sheets.length-i;
+  sheet.classList.toggle('turned',i<position);
+  Array.from(sheet.children).forEach((node,j)=>node.setAttribute('aria-hidden',String(!faces.includes(issue.faces[i*2+j]))));
+ });
+}
+function load(id){
+ clearTimeout(timer);busy=false;issue=issues.find(item=>item.id===id)||issues[0];position=0;sheets=[];book.replaceChildren();
+ archive.value=issue.id;document.title='Artificial Beauty — Issue '+Number(issue.id)+' | Jann Software';
+ el('kicker').textContent='Artificial Beauty / Issue '+Number(issue.id);
+ const parts=issue.name.split(' ');const last=parts.pop(),italic=document.createElement('i');italic.textContent=last;
+ el('headline').replaceChildren(parts.join(' ')+' ',document.createElement('br'),italic);
+ el('byline').textContent=issue.subtitle;el('release').textContent=issue.release;
+ for(let i=0;i<issue.faces.length;i+=2){
+  const sheet=document.createElement('div');sheet.className='sheet';sheet.append(side(issue.faces[i],false),side(issue.faces[i+1],true));book.append(sheet);sheets.push(sheet);
+ }update();
+}
+function turn(direction){
+ if(busy)return;
+ const dest=position+direction;if(dest<0||dest>sheets.length)return;
+ const moving=sheets[Math.min(position,dest)];position=dest;update();
+ moving.style.zIndex=sheets.length*2;busy=true;
+ timer=setTimeout(()=>{busy=false;update()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:760);
+}
+function forward(){if(position===sheets.length){if(!busy)load(issue.id)}else turn(1)}
+function enlarge(){
+ const faces=visibleFaces();const pages=faces[0].half?[faces[0]]:faces;
+ el('enlarged').replaceChildren(...pages.map(picture));el('viewTitle').textContent=el('status').textContent;viewer.showModal();viewer.scrollTop=0;
+}
+for(const item of issues)archive.add(new Option('Issue '+Number(item.id)+' · '+item.name,item.id));
+archive.onchange=()=>load(archive.value);el('start').onclick=()=>{turn(1);el('next').focus({preventScroll:true})};
+el('next').onclick=forward;el('prev').onclick=()=>turn(-1);el('zoom').onclick=enlarge;el('close').onclick=()=>viewer.close();
+let gesture=null;
+book.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;gesture=[e.clientX,e.clientY];book.setPointerCapture(e.pointerId)};
+book.onpointercancel=()=>gesture=null;
+book.onpointerup=e=>{
+ if(!gesture)return;const dx=e.clientX-gesture[0],dy=e.clientY-gesture[1];gesture=null;
+ if(Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx))return;
+ if(Math.abs(dx)>35){turn(dx<0?1:-1);return}
+ const bounds=book.getBoundingClientRect(),left=e.clientX<bounds.left+bounds.width/2;
+ if((!position&&left)||(position===sheets.length&&!left))return;
+ turn(left?-1:1);
+};
+document.addEventListener('keydown',e=>{
+ if(viewer.open||e.target.closest(".soundtrack")||e.target===archive||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
+});
+load(issues[0].id);
+
+const audio=el('song'), volume=el('song-volume'), toggle=el('song-toggle');
+const wave=el('waves'), brush=wave.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let context, analyser, gain, bins, frame;
+function level(){
+ const value=Number(volume.value)/100;
+ volume.setAttribute('aria-valuetext',volume.value+' percent');
+ if(gain) gain.gain.setTargetAtTime(value,context.currentTime,.015);
+ else audio.volume=value;
+}
+function connectAudio(){
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine||context)return;
+ context=new AudioEngine();
+ analyser=context.createAnalyser();analyser.fftSize=512;
+ gain=context.createGain();
+ analyser.connect(gain);gain.connect(context.destination);
+ context.createMediaElementSource(audio).connect(analyser);
+ bins=new Uint8Array(analyser.frequencyBinCount);
+ gain.gain.value=Number(volume.value)/100;audio.volume=1;
+}
+function drawWave(){
+ cancelAnimationFrame(frame);
+ if(!brush)return;
+ const width=wave.clientWidth,height=wave.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(wave.width!==Math.round(width*dpr)||wave.height!==Math.round(height*dpr)){
+  wave.width=Math.round(width*dpr);wave.height=Math.round(height*dpr);
+ }
+ brush.setTransform(dpr,0,0,dpr,0,0);brush.clearRect(0,0,width,height);
+ if(audio.paused||audio.ended||document.hidden||!analyser||reduced.matches)return;
+ analyser.getByteFrequencyData(bins);
+ const count=Math.max(2,Math.floor(width/7));
+ for(let i=0;i<count;i++){
+  const x=i/(count-1), band=Math.pow(Math.abs(2*x-1),1.7);
+  const power=bins[Math.round(2+band*(bins.length*.72))]/255;
+  const h=Math.pow(power,2)*height;
+  brush.fillStyle='hsla('+Math.round(320*x)+',65%,84%,.68)';
+  brush.fillRect(i*width/count,height-h,2,h);
+ }
+ frame=requestAnimationFrame(drawWave);
+}
+function syncPlayer(){
+ const playing=!audio.paused&&!audio.ended;
+ const action=playing?'Pause':'Play';
+ el('song-icon').textContent=playing?'Ⅱ':'▶';el('song-action').textContent=action;
+ toggle.setAttribute('aria-label',action+' Magazine');drawWave();
+}
+function songError(){
+ const message=el('song-error');message.textContent='“Magazine” could not play. Check that the song is available and try again.';message.hidden=false;
+}
+toggle.addEventListener('click',async()=>{
+ if(!audio.paused){audio.pause();return}
+ el('song-error').hidden=true;
+ try{
+  try{connectAudio()}catch{level()}
+  if(context&&context.state==='suspended')await context.resume();
+  if(audio.error)audio.load();
+  await audio.play();
+ }catch(error){if(error.name!=='AbortError')songError();syncPlayer()}
+});
+for(const event of ['play','playing','pause','ended'])audio.addEventListener(event,syncPlayer);
+audio.addEventListener('error',songError);
+volume.addEventListener('input',level);level();
+document.addEventListener('visibilitychange',drawWave);
+reduced.addEventListener('change',drawWave);
+</script></body></html>

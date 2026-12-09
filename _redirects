@@ -1,6 +1,10 @@
 /games       /game   301!
 /games.html  /game   301!
 
+/aliens          /alien  301!
+/aliens.html     /alien  301!
+
+
 /blog.html       /blog/            301!
 
 /january.html    /blog/january/    301!
