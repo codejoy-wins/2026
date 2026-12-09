@@ -1,13 +1,28 @@
-html{
-    background-image: url(../img/odell.jpeg);
-    background-size: cover;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #10151b;
+  color: #f7f3e8;
+  font: 1.05rem/1.55 system-ui, sans-serif;
 }
-
-a{
-    text-decoration: none;
-    color: white;
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  max-width: 100rem;
+  margin: auto;
 }
-h2{
-    background-color: rgba(160, 241, 241, 0.443);
-    display: inline-block;
+img { display: block; width: 100%; height: auto; }
+section { padding: clamp(1.5rem, 5vw, 5rem); }
+.status { color: #e9be76; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; }
+h1 { margin: .35em 0; font: bold clamp(2.7rem, 6vw, 6rem)/.98 Georgia, serif; }
+a { color: #edc684; text-underline-offset: .18em; }
+h1 a { color: inherit; text-decoration: none; }
+a:hover { color: white; }
+a:focus-visible { outline: 2px solid #edc684; outline-offset: 4px; }
+.return { display: inline-block; margin-top: .6em; }
+@media (max-width: 48rem) {
+  main { display: block; }
+  section { padding-top: 1rem; }
 }
