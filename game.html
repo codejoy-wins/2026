@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/png" href="/static/img/hollowdeltahalo.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1019">
@@ -64,11 +65,26 @@ footer a {color:var(--gold)}
  .feature img {max-width:24rem;margin:auto}
  header {flex-wrap:wrap}
  footer {align-items:start;flex-wrap:wrap}
+ header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
 }
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="/">Jann Software</a><nav aria-label="Showcase"><a href="#games">Playthroughs</a><a href="#delta">Delta Halo</a></nav></header>
+<header class="wrap">
+  <a class="brand" href="/" style="display: inline-flex; align-items: center; gap: 0.65rem;">
+    <img src="/static/img/hollowdeltahalo.png" alt="" width="40" height="40">
+    <span>Jann Software</span>
+  </a>
+
+  <nav aria-label="Showcase">
+    <a href="#games">Playthroughs</a>
+    <a href="#delta">Delta Halo</a>
+  </nav>
+</header>
 <main>
 <section class="hero" aria-labelledby="studio">
 <div class="scene"><img src="static/img/gg.jpeg" width="1671" height="941" fetchpriority="high" alt="Reina Ryder shoulders a jeweled sword beside a snarling jaguar."></div>
